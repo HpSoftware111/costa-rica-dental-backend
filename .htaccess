@@ -1,0 +1,18 @@
+# Dental EHR - Django on cPanel/Passenger
+# Place in same directory as passenger_wsgi.py (project root).
+# Adjust paths to your cPanel account (e.g. /home/ymorad/public_html/dental).
+
+PassengerEnabled On
+PassengerAppRoot /home/ymorad/public_html/dental
+
+# Static and media: serve from fixed paths (create these dirs on server)
+# STATIC_ROOT = /home/ymorad/public_html/dental/static/
+# MEDIA_ROOT = /home/ymorad/public_html/dental/media/
+RewriteEngine On
+RewriteRule ^static/(.*)$ /dental/static/$1 [L]
+RewriteRule ^media/(.*)$ /dental/media/$1 [L]
+
+# Send all other requests to Django (Passenger runs passenger_wsgi.py)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ passenger_wsgi.py [QSA,L]
